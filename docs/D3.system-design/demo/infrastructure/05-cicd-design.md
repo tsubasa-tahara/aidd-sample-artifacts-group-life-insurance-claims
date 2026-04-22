@@ -328,7 +328,7 @@ RDS は停止から 7 日経過すると AWS の仕様で自動起動する。�
 | 承認ゲート | なし（main push で即デプロイ） | 環境別の手動承認（GitHub Environments） |
 | 静的解析 | `terraform fmt` / `validate` のみ | + `tflint`、`trivy --severity CRITICAL,HIGH`（社内ガイドライン §23） |
 | 脆弱性スキャン | ECR `scan_on_push` のみ | + コンテナ起動時スキャン、依存パッケージスキャン |
-| デプロイ承認者 | 不要 | 本番は田原さん承認 |
+| デプロイ承認者 | 不要 | 本番はプロジェクトメンテナー承認 |
 | 通知 | なし | Slack 通知、PagerDuty 連携 |
 | ブランチ戦略 | PR → main マージで即デプロイ | GitFlow ベース |
 | 自動停止・起動 | EventBridge Scheduler | なし（24/7 稼働） |
